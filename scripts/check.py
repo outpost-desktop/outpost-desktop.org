@@ -71,7 +71,20 @@ for path, page in pages.items():
 for css in ROOT.rglob('*.css'):
     for asset in re.findall(r'url\([\'\"]?([^\)\'\"]+)', css.read_text()):
         if not urlsplit(asset).scheme and not (css.parent / asset).is_file(): errors.append(f'{css.name}: missing {asset}')
-ET.parse(ROOT / 'sitemap.xml')
+sitemap = ET.parse(ROOT / 'sitemap.xml')
+sitemap_pages = set()
+for location in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
+    url = urlsplit(location.text or '')
+    if url.scheme != 'https' or url.netloc != 'outpost-desktop.org':
+        errors.append(f'Unexpected sitemap URL: {location.text}')
+    target = (ROOT / url.path.lstrip('/')).resolve()
+    if target.is_dir(): target /= 'index.html'
+    if target not in pages: errors.append(f'Sitemap target is not a page: {location.text}')
+    if target in sitemap_pages: errors.append(f'Duplicate sitemap URL: {location.text}')
+    sitemap_pages.add(target)
+for path in pages:
+    if path.name != '404.html' and path not in sitemap_pages:
+        errors.append(f'{path.name}: missing from sitemap')
 if (ROOT / 'CNAME').read_text().strip() != 'outpost-desktop.org': errors.append('Unexpected custom domain')
 if errors:
     print('\n'.join(errors), file=sys.stderr)

@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://outpost-desktop.org/</loc></url><url><loc>https://outpost-desktop.org/install.html</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://outpost-desktop.org/</loc></url>
+  <url><loc>https://outpost-desktop.org/desktop.html</loc></url>
+  <url><loc>https://outpost-desktop.org/security.html</loc></url>
+  <url><loc>https://outpost-desktop.org/workspaces.html</loc></url>
+  <url><loc>https://outpost-desktop.org/docs.html</loc></url>
+  <url><loc>https://outpost-desktop.org/install.html</loc></url>
+</urlset>

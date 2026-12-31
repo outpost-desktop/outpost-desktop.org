@@ -2,6 +2,17 @@
 
 Outpost's enterprise Linux desktop website. Plain HTML, CSS, and a small progressive enhancement for mobile navigation. No build dependencies, external fonts, analytics, or third-party runtime requests.
 
+## Pages
+
+- `site/index.html`: concise product overview and links to the major topics.
+- `site/desktop.html`: everyday desktop experience and professional capabilities.
+- `site/security.html`: SELinux, enterprise policy, STIG testing, and evidence limits.
+- `site/workspaces.html`: isolation profiles, sharing, and agentic workloads.
+- `site/docs.html`: installation, user, administrator, build, and contribution guides.
+- `site/install.html`: Rocky Linux RPM installation and updates.
+
+Each topic has its own title, description, canonical URL, and sitemap entry. Desktop and mobile navigation use page links, with the current topic highlighted. Shared styles live in `site/styles.css`; keep the static header/footer navigation consistent when adding pages.
+
 ## Preview
 
 ```sh
@@ -17,11 +28,11 @@ python3 scripts/check.py
 node --check site/site.js
 ```
 
-The checker validates local links, section anchors, HTML nesting, image metadata, CSS assets, sitemap, and the custom domain. Also review desktop and narrow-screen layouts, keyboard navigation, mobile menu dismissal, reduced motion, and the evaluation disclosure when changing the interface. GitHub Actions runs these checks on pushes and pull requests.
+The checker validates local links, section anchors, HTML nesting, image metadata, CSS assets, sitemap coverage, and the custom domain. Also review desktop and narrow-screen layouts, keyboard navigation, mobile menu dismissal, reduced motion, and the evaluation disclosure when changing the interface. GitHub Actions runs these checks on pushes and pull requests.
 
 ## Verification
 
-Local Chrome checks passed on the homepage and installation page at 320, 390, 768, 1024, and 1440px without horizontal overflow. Verified skip navigation, menu dismissal and Escape focus, section links, evaluation disclosure, reduced motion, the 404 return link, and navigation without JavaScript. No browser errors or failed local assets were observed. Desktop and mobile captures were visually inspected. The original seven public GitHub links and the newly added QEMU and Rocky Linux repository documentation links returned HTTP 200. This is browser verification, not a formal accessibility audit.
+Local Chrome checks passed on all six public pages at 320, 390, 768, 1024, and 1440px without horizontal overflow. Verified page-to-page navigation, current-topic states, canonical URLs, homepage-to-topic journeys, documentation-to-install navigation, home links, skip navigation, mobile menu dismissal and Escape focus, and navigation without JavaScript. Earlier checks also covered installation disclosures, reduced motion, and the 404 return link. No browser errors or failed local assets were observed. Desktop and mobile captures were visually inspected. The original seven public GitHub links and the newly added QEMU and Rocky Linux repository documentation links returned HTTP 200. This is browser verification, not a formal accessibility audit.
 
 ## Publish, when authorized
 
