@@ -190,7 +190,7 @@ h3 {
 
 .opening {
   position:relative;
-  background:#032426 url('assets/teal-waves.png') center top/cover no-repeat;
+  background:#032426 url('assets/teal-waves-1600.webp') center top/cover no-repeat;
 }
 
 .opening::before {
@@ -319,12 +319,8 @@ h3 {
   height:auto;
   left:-4.425%;
   top:-8.8%;
-  transition:filter .2s;
 }
 
-.product-capture:hover img {
-  filter:brightness(1.08);
-}
 
 figcaption {
   font-size:11px;
@@ -427,7 +423,7 @@ figcaption {
 }
 
 .workspaces {
-  background:linear-gradient(100deg,#151b1bfa,#141b1bc4),url('assets/graphite-waves.png') center/cover;
+  background:linear-gradient(100deg,#151b1bfa,#141b1bc4),url('assets/graphite-waves-1600.webp') center/cover;
   border-bottom:1px solid var(--line);
 }
 
@@ -460,7 +456,7 @@ figcaption {
   height:196px;
   box-shadow:0 18px 40px #0004;
   overflow:hidden;
-  background:linear-gradient(140deg,#1c3438e8,#102d30c9),url('assets/graphite-waves.png') center/cover;
+  background:linear-gradient(140deg,#1c3438e8,#102d30c9),url('assets/graphite-waves-1600.webp') center/cover;
 }
 
 .window-bar {
@@ -493,7 +489,7 @@ figcaption {
 .development {
   left:21%;
   top:60px;
-  background:linear-gradient(140deg,#244447ef,#12383be0),url('assets/teal-waves.png') center/cover;
+  background:linear-gradient(140deg,#244447ef,#12383be0),url('assets/teal-waves-1600.webp') center/cover;
 }
 
 .agent {
@@ -697,7 +693,7 @@ figcaption {
 }
 
 .get-outpost {
-  background:linear-gradient(#03272966,#06222599),url('assets/teal-waves.png') center/cover;
+  background:linear-gradient(#03272966,#06222599),url('assets/teal-waves-1600.webp') center/cover;
   padding-block:79px 60px;
 }
 
@@ -1267,7 +1263,7 @@ code {
 .topic-header { background: #062425; }
 .topic-page h1 { font-size: clamp(36px, 3.7vw, 54px); }
 .topic-page main > .section:first-child { padding-top: 72px; }
-.topic-page .documentation { background: linear-gradient(#06242566, #082123cc), url('assets/teal-waves.png') center/cover; }
+.topic-page .documentation { background: linear-gradient(#06242566, #082123cc), url('assets/teal-waves-1600.webp') center/cover; }
 .topic-next { background: #111d1e; border-bottom: 1px solid var(--line); }
 .topic-reading { max-width: 940px; }
 .topic-reading .section-intro { max-width: 760px; }
@@ -1300,7 +1296,7 @@ code {
 .flatpak-workflow .feature-number { float: none; margin-bottom: 16px; color: var(--gold); }
 .flatpak-details { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 42px; padding-top: 32px; border-top: 1px solid var(--line); }
 .flatpak-scope { max-width: none; margin: 32px 0 24px; }
-.personalization { background: linear-gradient(100deg, #151b1bf5, #141b1bd9), url('assets/graphite-waves.png') center/cover; border-bottom: 1px solid var(--line); }
+.personalization { background: linear-gradient(100deg, #151b1bf5, #141b1bd9), url('assets/graphite-waves-1600.webp') center/cover; border-bottom: 1px solid var(--line); }
 @media(max-width: 800px) {
   .desktop-gallery { grid-template-columns: 1fr; gap: 34px; }
   .flatpak-workflow { grid-template-columns: 1fr; gap: 26px; }
@@ -1324,7 +1320,7 @@ code {
 .capability-grid h3 { font-size: 18px; }
 .capability-grid p { font-size: 14px; color: var(--muted); margin-top: 12px; }
 .install-opening { background: #062425; }
-.install-hero { background: linear-gradient(#06242533, #082123b3), url('assets/teal-waves.png') center/cover; padding-top: 45px; }
+.install-hero { background: linear-gradient(#06242533, #082123b3), url('assets/teal-waves-1600.webp') center/cover; padding-top: 45px; }
 .install-hero-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: center; }
 .back-link { display: inline-flex; gap: 12px; color: var(--muted); font-size: 12px; margin-bottom: 35px; }
 .install-hero h1 { font-size: clamp(45px, 4.5vw, 65px); }
@@ -1393,7 +1389,7 @@ code {
 .page-hero {
   padding: 76px 0 84px;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(110deg, #05292b77, #06242550), url('assets/teal-waves.png') center / cover;
+  background: linear-gradient(110deg, #05292b77, #06242550), url('assets/teal-waves-1600.webp') center / cover;
 }
 .page-hero-grid {
   display: grid;
@@ -1421,7 +1417,7 @@ code {
 .hero-media { min-width: 0; }
 .hero-media figcaption { margin-top: 18px; line-height: 1.6; }
 .hero-security {
-  background: linear-gradient(110deg, #082326ef, #142324a3), url('assets/graphite-waves.png') center / cover;
+  background: linear-gradient(110deg, #082326ef, #142324a3), url('assets/graphite-waves-1600.webp') center / cover;
 }
 .hero-panel {
   padding: 31px 33px;
@@ -1612,7 +1608,7 @@ code {
 /* A distinct composition in the desktop screenshot's moss-and-gold palette. */
 .opening:not(.topic-header) {
   background-color:#101e0c;
-  background-image:url('assets/hero-moss-glass.png');
+  background-image:url('assets/hero-moss-glass-1600.webp');
 }
 .opening:not(.topic-header)::before {
   background:linear-gradient(180deg,rgba(8,17,7,.12),rgba(8,17,7,.32) 65%,#082123);

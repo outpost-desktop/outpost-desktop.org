@@ -49,6 +49,8 @@ class Page(HTMLParser):
         for key in ('src', 'href'):
             if key in attrs: self.links.append(attrs[key])
         if tag == 'img':
+            for candidate in attrs.get('srcset', '').split(','):
+                if candidate.strip(): self.links.append(candidate.strip().split()[0])
             if not attrs.get('alt'): errors.append(f'{self.path.name}: image needs descriptive alt')
             target = ROOT / attrs.get('src', '')
             if target.suffix == '.png' and target.is_file():

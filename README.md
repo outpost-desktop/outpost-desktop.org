@@ -69,7 +69,7 @@ Assets copied without image modification from `../outpost`:
 | `site/assets/teal-waves.png` | `design/backgrounds/summary-wallpaper.png` |
 | `site/assets/graphite-waves.png` | `design/backgrounds/graphite-current.png` |
 
-CSS clips the screenshot's outer VM frame for presentation. Following a screenshot link opens the complete original capture. The Desktop page uses four real captures: Applications, Overview, selected Workspace, and Global Settings. The Applications screenshot predates the newer Flatpak management interface and is labeled as the launcher. Flatpak behavior and its current limitations are described from `docs/USING-OUTPOST.md`; design mockups are not presented as runtime screenshots. Screenshots are static product captures; the desktop's Overview itself is live.
+CSS clips the screenshot's outer VM frame for presentation. Screenshots are static, non-clickable images. The Desktop page uses four real captures: Applications, Overview, selected Workspace, and Global Settings. The Applications screenshot predates the newer Flatpak management interface and is labeled as the launcher. Flatpak behavior and its current limitations are described from `docs/USING-OUTPOST.md`; design mockups are not presented as runtime screenshots. Screenshots are static product captures; the desktop's Overview itself is live.
 
 Outpost's original artwork and documentation are Apache-2.0 licensed; the license is preserved in `site/LICENSE.txt`. Mockup prompts are retained alongside the review images.
 
@@ -86,3 +86,9 @@ The user-provided `focused-desktop.png` appears directly below the homepage hero
 Management page content was reviewed against Outpost checkout `b74b7f8`: `docs/MANAGING-OUTPOST.md`, `docs/USING-OUTPOST.md`, `crates/outpost-platform/src/lib.rs` (MachinePolicy and trusted loading), compositor idle-policy integration, greeter branding, and `packaging/outpost.spec` configuration preservation. It describes workstation controls, not a central fleet-management service.
 
 The favicon is a small-size adaptation of the four-square mark: solid cream tiles with the top-right tile in gold, filling a 32px SVG canvas. This keeps the silhouette visible at 16px; full-size branding retains the native artwork.
+
+## Image delivery
+
+Screenshots use quality-86 WebP at 800px and 1600px with responsive `srcset`; backgrounds use quality-80 WebP capped at 1600px. Below-the-fold captures retain lazy loading. The PNG originals are retained for regeneration and the existing social preview; the browser does not request them for displayed screenshots or backgrounds. Screenshot links and hover brightening are removed.
+
+Regenerate with `node scripts/optimize-images.cjs` (requires `sharp`). The script leaves originals untouched.
