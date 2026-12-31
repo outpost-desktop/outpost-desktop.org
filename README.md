@@ -71,3 +71,5 @@ Assets copied without image modification from `../outpost`:
 CSS clips the screenshot's outer VM frame for presentation. Following a screenshot link opens the complete original capture. The Desktop page uses four real captures: Applications, Overview, selected Workspace, and Global Settings. The Applications screenshot predates the newer Flatpak management interface and is labeled as the launcher. Flatpak behavior and its current limitations are described from `docs/USING-OUTPOST.md`; design mockups are not presented as runtime screenshots. Screenshots are static product captures; the desktop's Overview itself is live.
 
 Outpost's original artwork and documentation are Apache-2.0 licensed; the license is preserved in `site/LICENSE.txt`. Mockup prompts are retained alongside the review images.
+
+The additional Display settings capture (`site/assets/display-settings.png`) was supplied by the user. Its original pixels are preserved; `.display-settings-capture` crops the page presentation to the Global Settings dialog, hiding the QEMU frame and outer margins.

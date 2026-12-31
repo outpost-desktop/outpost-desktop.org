@@ -1478,3 +1478,20 @@ code {
     background:CanvasText;
   }
 }
+
+/* Preserve the uploaded capture; show only the Global Settings dialog. */
+.display-settings-figure {
+  margin-top:48px;
+}
+.display-settings-capture {
+  aspect-ratio:2240/1440;
+}
+.display-settings-capture img {
+  width:124.285714%;
+  left:-12.142857%;
+  top:-15.277778%;
+}
+.display-settings-figure figcaption {
+  margin-top:18px;
+  line-height:1.65;
+}
