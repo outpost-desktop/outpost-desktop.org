@@ -1569,3 +1569,35 @@ code {
   .hero-brand img { width:60px; height:60px; }
   .hero-brand .eyebrow { font-size:10px; letter-spacing:2px; }
 }
+
+/* Match the greeter's medium-weight, widely spaced uppercase wordmark. */
+.wordmark .brand-type {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  color:inherit;
+}
+.wordmark .brand-name {
+  color:inherit;
+  font-family:sans-serif;
+  font-size:22px;
+  font-weight:500;
+  letter-spacing:.45em;
+  line-height:1;
+}
+.wordmark .brand-descriptor {
+  color:var(--ink);
+  font-size:10px;
+  font-weight:400;
+  letter-spacing:.3em;
+  line-height:1;
+}
+.native-capture { aspect-ratio:2560/1600; }
+.native-capture img { width:108.75%; left:-4.375%; top:-8.75%; }
+.login-tour { background:#102324; }
+.login-tour figure { margin-top:32px; }
+.login-tour figcaption { margin-top:18px; line-height:1.6; }
+@media(max-width:480px) {
+  .wordmark .brand-name { font-size:17px; letter-spacing:.32em; }
+  .wordmark .brand-descriptor { font-size:9px; letter-spacing:.24em; }
+}
