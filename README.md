@@ -73,3 +73,5 @@ CSS clips the screenshot's outer VM frame for presentation. Following a screensh
 Outpost's original artwork and documentation are Apache-2.0 licensed; the license is preserved in `site/LICENSE.txt`. Mockup prompts are retained alongside the review images.
 
 The additional Display settings capture (`site/assets/display-settings.png`) was supplied by the user. Its original pixels are preserved; `.display-settings-capture` crops the page presentation to the Global Settings dialog, hiding the QEMU frame and outer margins.
+
+The four-square brand mark (`site/assets/outpost-logo.png`) is copied unchanged from `../outpost/crates/outpost-greeter/assets/login-animation/01.png`, the native greeter's default frame with the top-right tile emphasized. It appears in site headers, footers, the homepage introduction, and browser icons. The source asset instructions prohibit independent redrawing; refresh it from the native export when branding changes.

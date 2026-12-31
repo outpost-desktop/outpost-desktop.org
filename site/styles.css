@@ -1526,3 +1526,46 @@ code {
   margin-top:18px;
   line-height:1.65;
 }
+
+/* Native greeter artwork, shared across the site's brand placements. */
+.wordmark {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.brand-mark {
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  object-fit:contain;
+}
+.hero-brand {
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:22px;
+}
+.hero-brand img {
+  width:80px;
+  height:80px;
+  flex-shrink:0;
+}
+.hero-brand .eyebrow {
+  margin:0;
+}
+.site-footer .brand-mark {
+  width:36px;
+  height:36px;
+}
+@media(max-width:1100px) {
+  .site-header .brand-mark { width:32px; height:32px; }
+  .site-header .wordmark { gap:7px; font-size:22px; }
+  .desktop-nav { gap:16px; }
+}
+@media(max-width:480px) {
+  .site-header .wordmark { gap:6px; font-size:20px; }
+  .site-header .brand-mark { width:28px; height:28px; }
+  .hero-brand { gap:12px; }
+  .hero-brand img { width:60px; height:60px; }
+  .hero-brand .eyebrow { font-size:10px; letter-spacing:2px; }
+}
