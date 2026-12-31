@@ -78,4 +78,4 @@ The four-square brand mark (`site/assets/outpost-logo.png`) is copied unchanged 
 
 The user supplied `four-workspaces.png` and `login-screen.png`. The homepage hero uses the four-Workspace Overview; the Desktop tour includes the login screen. Both retain their original pixels, with `.native-capture` hiding the QEMU frame in the page layout. Branding follows the greeter's `.brand-name` styling in `crates/outpost-greeter/src/main.rs`: uppercase sans serif, weight 500, and wide letter spacing, scaled to fit website navigation.
 
-The homepage hero uses `site/assets/moss-circuit.png`, copied unchanged from `../outpost/design/backgrounds/moss-circuit.png`, matching the wallpaper in the four-Workspace capture. A dark overlay preserves text contrast and fades into the next section.
+The homepage hero uses `site/assets/hero-moss-glass.png`, original generated artwork with dark architectural glass forms in the desktop screenshot’s moss-green and gold palette. Its composition is distinct from the desktop wallpaper. A dark overlay preserves text contrast and fades into the next section.

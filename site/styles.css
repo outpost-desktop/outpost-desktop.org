@@ -1609,10 +1609,10 @@ code {
   .site-header .brand-name { font-size:18px; letter-spacing:.32em; }
 }
 
-/* Match the homepage to the wallpaper in its four-Workspace capture. */
+/* A distinct composition in the desktop screenshot's moss-and-gold palette. */
 .opening:not(.topic-header) {
   background-color:#101e0c;
-  background-image:url('assets/moss-circuit.png');
+  background-image:url('assets/hero-moss-glass.png');
 }
 .opening:not(.topic-header)::before {
   background:linear-gradient(180deg,rgba(8,17,7,.12),rgba(8,17,7,.32) 65%,#082123);
