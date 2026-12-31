@@ -1253,6 +1253,35 @@ code {
   .topic-page main > .section:first-child { padding-top: 45px; }
 }
 
+/* Screenshot-led desktop tour and native application management. */
+.desktop-sections { display: flex; flex-wrap: wrap; gap: 16px 34px; padding-block: 23px; font-size: 13px; color: var(--gold); }
+.desktop-sections a { padding-block: 6px; }
+.desktop-tour { background: linear-gradient(#102628, #121e1f); border-block: 1px solid var(--line); }
+.desktop-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; margin-top: 38px; }
+.desktop-gallery figure { min-width: 0; }
+.desktop-gallery figcaption { text-align: left; font-size: 14px; letter-spacing: 0; margin-top: 22px; }
+.desktop-gallery figcaption strong { display: block; color: var(--ink); font-weight: 550; font-size: 17px; margin-bottom: 8px; }
+.desktop-gallery figcaption span { display: block; max-width: 510px; }
+.flatpak-section { background: #172020; border-bottom: 1px solid var(--line); }
+.flatpak-workflow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 37px; margin-top: 40px; }
+.flatpak-workflow article { border-top: 1px solid var(--line); padding-top: 26px; }
+.flatpak-workflow p, .flatpak-details p { font-size: 15px; color: var(--muted); margin-top: 14px; }
+.flatpak-workflow .feature-number { float: none; margin-bottom: 16px; color: var(--gold); }
+.flatpak-details { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 42px; padding-top: 32px; border-top: 1px solid var(--line); }
+.flatpak-scope { max-width: none; margin: 32px 0 24px; }
+.personalization { background: linear-gradient(100deg, #151b1bf5, #141b1bd9), url('assets/graphite-waves.png') center/cover; border-bottom: 1px solid var(--line); }
+@media(max-width: 800px) {
+  .desktop-gallery { grid-template-columns: 1fr; gap: 34px; }
+  .flatpak-workflow { grid-template-columns: 1fr; gap: 26px; }
+  .flatpak-details { grid-template-columns: 1fr; gap: 28px; }
+  .personalization .desktop-layout > div { order: -1; }
+}
+@media(max-width: 480px) {
+  .desktop-sections { gap: 8px 22px; font-size: 12px; }
+  .desktop-gallery figcaption { font-size: 13px; }
+  .flatpak-workflow p, .flatpak-details p { font-size: 14px; }
+}
+
 /* Professional capabilities and the installation guide. */
 .foundation { flex-wrap: wrap; }
 .channel-note { color: var(--muted); font-size: 12px; margin-top: 7px; }

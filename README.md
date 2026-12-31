@@ -5,7 +5,7 @@ Outpost's enterprise Linux desktop website. Plain HTML, CSS, and a small progres
 ## Pages
 
 - `site/index.html`: concise product overview and links to the major topics.
-- `site/desktop.html`: everyday desktop experience and professional capabilities.
+- `site/desktop.html`: screenshot-led desktop tour, native Flatpak management, personalization, and professional capabilities.
 - `site/security.html`: SELinux, enterprise policy, STIG testing, and evidence limits.
 - `site/workspaces.html`: isolation profiles, sharing, and agentic workloads.
 - `site/docs.html`: installation, user, administrator, build, and contribution guides.
@@ -63,9 +63,11 @@ Assets copied without image modification from `../outpost`:
 | --- | --- |
 | `site/assets/overview.png` | `docs/images/outpost-overview.png` |
 | `site/assets/applications.png` | `docs/images/outpost-applications.png` |
+| `site/assets/workspace-overview.png` | `docs/images/outpost-workspace-overview.png` |
+| `site/assets/global-settings.png` | `docs/images/outpost-global-settings.png` |
 | `site/assets/teal-waves.png` | `design/backgrounds/summary-wallpaper.png` |
 | `site/assets/graphite-waves.png` | `design/backgrounds/graphite-current.png` |
 
-CSS clips the screenshot's outer VM frame for presentation. Following a screenshot link opens the complete original capture. The Applications screenshot predates the newer Flatpak management interface and is labeled as the launcher. Screenshots are static product captures; the desktop's Overview itself is live.
+CSS clips the screenshot's outer VM frame for presentation. Following a screenshot link opens the complete original capture. The Desktop page uses four real captures: Applications, Overview, selected Workspace, and Global Settings. The Applications screenshot predates the newer Flatpak management interface and is labeled as the launcher. Flatpak behavior and its current limitations are described from `docs/USING-OUTPOST.md`; design mockups are not presented as runtime screenshots. Screenshots are static product captures; the desktop's Overview itself is live.
 
 Outpost's original artwork and documentation are Apache-2.0 licensed; the license is preserved in `site/LICENSE.txt`. Mockup prompts are retained alongside the review images.
