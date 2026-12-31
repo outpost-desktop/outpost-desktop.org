@@ -21,7 +21,7 @@ The checker validates local links, section anchors, HTML nesting, image metadata
 
 ## Verification
 
-Local Chrome checks passed at 320, 390, 768, 1024, and 1440px without horizontal overflow. Verified skip navigation, menu dismissal and Escape focus, section links, evaluation disclosure, reduced motion, the 404 return link, and navigation without JavaScript. No browser errors or failed local assets were observed. Desktop and mobile captures were visually inspected. All seven unique public GitHub links returned HTTP 200. This is browser verification, not a formal accessibility audit.
+Local Chrome checks passed on the homepage and installation page at 320, 390, 768, 1024, and 1440px without horizontal overflow. Verified skip navigation, menu dismissal and Escape focus, section links, evaluation disclosure, reduced motion, the 404 return link, and navigation without JavaScript. No browser errors or failed local assets were observed. Desktop and mobile captures were visually inspected. The original seven public GitHub links and the newly added QEMU and Rocky Linux repository documentation links returned HTTP 200. This is browser verification, not a formal accessibility audit.
 
 ## Publish, when authorized
 
@@ -38,7 +38,13 @@ See [GitHub's custom workflow documentation](https://docs.github.com/en/pages/ge
 
 The approved enterprise wave direction is in `mockups/04-enterprise-waves.png`. Implementation adds separation between sections, responsive layouts, original product captures, accessible navigation, documentation links, and evaluation information.
 
-Product copy is based on the local Outpost README, Using Outpost, Managing Outpost, and packaging documentation, reviewed against checkout `55129fb`. Update release status, prerequisites, repository links, and tested-environment claims from those sources as the desktop evolves. Hardened-environment compatibility must not be described as deployment certification. Agent support means bounded execution through Workspaces, not a bundled AI assistant. The Workspace illustration is conceptual.
+Product copy is based on the local Outpost README, Using Outpost, Managing Outpost, and packaging documentation, originally reviewed against checkout `55129fb`. The enterprise capability additions were checked against the current local user guide. Installation information was checked against the live repository configuration, RPM metadata for both architectures, and upstream packaging documentation. Update release status, prerequisites, repository links, and tested-environment claims from those sources as the desktop evolves. Hardened-environment compatibility must not be described as deployment certification. Agent support means bounded execution through Workspaces, not a bundled AI assistant. The Workspace illustration is conceptual.
+
+### Installation information
+
+`site/install.html` documents the Rocky Linux 10 development channel for `aarch64` and `x86_64`. Both published `outpost` RPMs and their repository metadata were verified available. The current configuration at [outpost.repo](https://gmkurtzer.github.io/outpost/repo/outpost.repo) enables HTTPS verification and disables package/repository GPG checking. The site labels these packages as unsigned development builds; it no longer says that all public packages are unavailable.
+
+DNF repository setup follows the [Rocky Linux repository guide](https://docs.rockylinux.org/teams/rel_eng/repo/). Login-manager switching behavior follows the [Outpost packaging guide](https://github.com/gmkurtzer/outpost/blob/main/packaging/README.md). Shell snippets passed syntax checking; installation itself was not executed on this macOS host. Recheck repository trust settings and packaging behavior when publishing installation changes. When hosting moves to the `outpost-desktop` organization, update both repository references in `site/install.html` and this note after verifying the new URL.
 
 Assets copied without image modification from `../outpost`:
 

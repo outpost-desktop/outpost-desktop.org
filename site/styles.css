@@ -1232,6 +1232,80 @@ code {
   }
 }
 
+/* Professional capabilities and the installation guide. */
+.foundation { flex-wrap: wrap; }
+.channel-note { color: var(--muted); font-size: 12px; margin-top: 7px; }
+.capabilities { background: #141f20; border-bottom: 1px solid var(--line); }
+.capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; margin: 37px 0 32px; }
+.capability-grid article { border-top: 1px solid var(--line); padding-top: 25px; }
+.capability-grid h3 { font-size: 18px; }
+.capability-grid p { font-size: 14px; color: var(--muted); margin-top: 12px; }
+.install-opening { background: #062425; }
+.install-hero { background: linear-gradient(#06242533, #082123b3), url('assets/teal-waves.png') center/cover; padding-top: 45px; }
+.install-hero-layout { display: grid; grid-template-columns: 1.15fr 1fr; gap: 80px; align-items: center; }
+.back-link { display: inline-flex; gap: 12px; color: var(--muted); font-size: 12px; margin-bottom: 35px; }
+.install-hero h1 { font-size: clamp(45px, 4.5vw, 65px); }
+.install-requirements { background: #0d2424d9; border: 1px solid var(--line); padding: 30px; border-radius: 10px; }
+.install-requirements h2 { font-size: 29px; }
+.install-requirements .eyebrow { margin-bottom: 12px; }
+.install-requirements dl { margin: 23px 0; }
+.install-requirements dl>div { display: grid; grid-template-columns: 100px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.install-requirements dt { color: var(--muted); }
+.install-requirements dd { margin: 0; }
+.install-requirements dd span { font-size: 11px; color: var(--muted); margin-left: 5px; }
+.install-requirements>p:last-child { font-size: 13px; color: var(--muted); }
+.installation { background: #141e1f; }
+.install-body { max-width: 940px; }
+.development-note { margin-top: 30px; padding: 23px 26px; border-left: 2px solid var(--gold); background: #dfbd6d08; }
+.development-note h3 { font-size: 16px; }
+.development-note p { margin-top: 8px; color: var(--muted); font-size: 14px; }
+.install-steps { list-style: none; margin: 42px 0 0; padding: 0; }
+.install-steps>li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 24px; padding: 32px 0; border-top: 1px solid var(--line); }
+.step-number { font-family: Georgia, serif; font-size: 25px; color: var(--gold); line-height: 1.4; }
+.install-steps h3 { font-size: 21px; }
+.install-steps p { color: var(--muted); margin-top: 13px; font-size: 15px; }
+.install-steps pre, .install-followups pre { font-size: 14px; margin-block: 19px; }
+.install-steps .step-note { font-size: 12px; }
+.install-followups { margin-top: 18px; }
+.install-followups .evaluation-notes { max-width: none; margin-top: 0; border-bottom: 0; }
+.install-followups .evaluation-notes:last-child { border-bottom: 1px solid var(--line); }
+.install-followups summary { font-size: 15px; padding-block: 22px; gap: 25px; }
+.install-followups summary span { flex-shrink: 0; }
+
+@media(max-width: 1100px) {
+  .foundation { gap: 22px; }
+  .install-hero-layout { gap: 35px; }
+  .install-requirements { padding: 24px; }
+  .install-requirements dl>div { grid-template-columns: 86px 1fr; }
+  .capability-grid { gap: 28px; }
+}
+@media(max-width: 800px) {
+  .capability-grid { grid-template-columns: 1fr 1fr; }
+  .install-hero-layout { grid-template-columns: 1fr; gap: 35px; }
+  .install-hero .section-intro { max-width: 580px; }
+  .install-requirements { max-width: 600px; }
+  .install-requirements dl>div { grid-template-columns: 120px 1fr; }
+  .foundation { gap: 16px; font-size: 11px; }
+}
+@media(max-width: 480px) {
+  .foundation span:last-child { grid-column: 1 / -1; }
+  .capability-grid { grid-template-columns: 1fr; gap: 27px; }
+  .install-hero { padding-top: 24px; }
+  .install-hero .actions { gap: 20px; }
+  .install-requirements { padding: 23px 20px; }
+  .install-requirements h2 { font-size: 27px; }
+  .install-requirements dl>div { grid-template-columns: 80px 1fr; gap: 10px; font-size: 12px; }
+  .install-requirements dd span { margin-left: 0; display: block; }
+  .install-requirements dd br { display: none; }
+  .install-steps>li { grid-template-columns: 28px minmax(0, 1fr); gap: 12px; }
+  .step-number { font-size: 21px; }
+  .install-steps h3 { font-size: 19px; }
+  .install-steps p { font-size: 14px; }
+  .install-steps pre, .install-followups pre { font-size: 12px; padding: 14px; }
+  .development-note { padding: 20px; }
+  .install-followups summary { font-size: 14px; }
+}
+
 @media(forced-colors:active) {
   .button,.product-capture,.workspace-window {
     border:1px solid ButtonText;
