@@ -249,7 +249,7 @@ h3 {
 }
 
 .desktop-nav a,.github-link {
-  font-size:13px;
+  font-size:16px;
   font-weight:550;
 }
 
@@ -1600,4 +1600,11 @@ code {
 @media(max-width:480px) {
   .wordmark .brand-name { font-size:17px; letter-spacing:.32em; }
   .wordmark .brand-descriptor { font-size:9px; letter-spacing:.24em; }
+}
+
+.site-header .button-small { font-size:16px; }
+@media(min-width:801px) and (max-width:960px) {
+  .site-header { gap:12px; }
+  .desktop-nav,.header-actions { gap:12px; }
+  .site-header .brand-name { font-size:18px; letter-spacing:.32em; }
 }
