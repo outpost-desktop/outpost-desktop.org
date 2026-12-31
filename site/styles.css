@@ -1620,3 +1620,7 @@ code {
 .opening:not(.topic-header) .site-header::before {
   background:rgba(10,22,13,.96);
 }
+
+.focused-desktop figure { margin-top:32px; }
+.focused-desktop figcaption { margin-top:18px; line-height:1.6; }
+.focused-desktop .text-link { display:inline-flex; margin-top:24px; }
