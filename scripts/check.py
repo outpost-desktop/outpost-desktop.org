@@ -19,6 +19,8 @@ class Page(HTMLParser):
         self.headings = 0
         self.mains = 0
         self.has_title = False
+        self.metadata = {}
+        self.canonical = []
         self.feed(path.read_text())
         self.close()
         if self.stack:
@@ -28,6 +30,13 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if tag == 'meta':
+            key = attrs.get('name') or attrs.get('property')
+            if key:
+                if key in self.metadata: errors.append(f'{self.path.name}: duplicate metadata {key}')
+                self.metadata[key] = attrs.get('content', '')
+        if tag == 'link' and attrs.get('rel') == 'canonical':
+            self.canonical.append(attrs.get('href', ''))
         if tag not in {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}:
             self.stack.append(tag)
         if tag == 'h1': self.headings += 1
@@ -56,6 +65,27 @@ class Page(HTMLParser):
 
 pages = {path.resolve(): Page(path) for path in ROOT.rglob('*.html')}
 for path, page in pages.items():
+    if path.name == '404.html':
+        if page.metadata.get('robots') != 'noindex': errors.append('404 page must be excluded from search indexing')
+    else:
+        relative = path.relative_to(ROOT).as_posix()
+        canonical = 'https://outpost-desktop.org/' + ('' if relative == 'index.html' else relative)
+        if page.canonical != [canonical]: errors.append(f'{path.name}: incorrect canonical URL')
+        if page.metadata.get('og:url') != canonical: errors.append(f'{path.name}: incorrect Open Graph URL')
+        for key in ('description', 'og:title', 'og:description', 'og:image:alt', 'twitter:title', 'twitter:description', 'twitter:image:alt'):
+            if not page.metadata.get(key): errors.append(f'{path.name}: missing {key}')
+        if page.metadata.get('og:site_name') != 'Outpost': errors.append(f'{path.name}: incorrect site name')
+        if page.metadata.get('twitter:card') != 'summary_large_image': errors.append(f'{path.name}: incorrect social card type')
+        image_url = urlsplit(page.metadata.get('og:image', ''))
+        image_path = (ROOT / unquote(image_url.path).lstrip('/')).resolve()
+        if image_url.scheme != 'https' or image_url.netloc != 'outpost-desktop.org' or not image_path.is_relative_to(ROOT) or not image_path.is_file():
+            errors.append(f'{path.name}: social preview must reference a local asset on the canonical HTTPS domain')
+        elif image_path.suffix == '.png':
+            width, height = struct.unpack('>II', image_path.read_bytes()[16:24])
+            if (page.metadata.get('og:image:width'), page.metadata.get('og:image:height')) != (str(width), str(height)):
+                errors.append(f'{path.name}: incorrect social preview dimensions')
+        if page.metadata.get('twitter:image') != page.metadata.get('og:image'):
+            errors.append(f'{path.name}: inconsistent social preview images')
     for link in page.links:
         parts = urlsplit(link)
         if parts.scheme or parts.netloc: continue
@@ -86,7 +116,10 @@ for path in pages:
     if path.name != '404.html' and path not in sitemap_pages:
         errors.append(f'{path.name}: missing from sitemap')
 if (ROOT / 'CNAME').read_text().strip() != 'outpost-desktop.org': errors.append('Unexpected custom domain')
+if not (ROOT / '.nojekyll').is_file(): errors.append('Missing .nojekyll marker')
+if 'Sitemap: https://outpost-desktop.org/sitemap.xml' not in (ROOT / 'robots.txt').read_text():
+    errors.append('robots.txt must reference the canonical sitemap')
 if errors:
     print('\n'.join(errors), file=sys.stderr)
     sys.exit(1)
-print(f'PASS: {len(pages)} pages; local links, anchors, nesting, image metadata, CSS assets, sitemap, and domain.')
+print(f'PASS: {len(pages)} pages; links, HTML, assets, canonical/social metadata, sitemap, robots, and domain.')

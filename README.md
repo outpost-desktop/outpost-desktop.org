@@ -40,7 +40,7 @@ The site has not been published. The Pages workflow is manual and only deploys `
 
 1. Review and merge the approved implementation into `main`.
 2. Set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
-3. Configure the custom domain `outpost-desktop.org` in Pages, then configure and verify the domain's DNS using GitHub's current instructions. Enable HTTPS when available. `site/CNAME` records the intended domain; it does not configure DNS or the repository setting.
+3. Configure the custom domain `outpost-desktop.org` in Pages and follow the [domain verification and DNS setup guide](DEPLOYMENT.md). Enable HTTPS when available. GitHub Actions ignores `site/CNAME`; the Pages setting configures the domain. `site/` is the published root, so no repository-root CNAME is needed.
 4. Run **Publish GitHub Pages** from `main`. Subsequent releases also require an explicit manual run.
 
 See [GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [custom domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
