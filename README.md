@@ -34,14 +34,14 @@ The checker validates local links, section anchors, HTML nesting, image metadata
 
 Local Chrome checks passed on all six public pages at 320, 390, 768, 1024, and 1440px without horizontal overflow. Verified page-to-page navigation, current-topic states, canonical URLs, homepage-to-topic journeys, documentation-to-install navigation, home links, skip navigation, mobile menu dismissal and Escape focus, and navigation without JavaScript. Earlier checks also covered installation disclosures, reduced motion, and the 404 return link. No browser errors or failed local assets were observed. Desktop and mobile captures were visually inspected. The original seven public GitHub links and the newly added QEMU and Rocky Linux repository documentation links returned HTTP 200. The hero refinement was checked across all six public pages: one hero and main heading per page, working primary actions, the Agentic sandboxes link, four Desktop screenshots, installation and Flatpak disclosures, and navigation without JavaScript. This is browser verification, not a formal accessibility audit.
 
-## Publish, when authorized
+## Publish
 
-The site has not been published. The Pages workflow is manual and only deploys `main`.
+The Pages workflow automatically validates and deploys every push to `main`. Failed validation prevents deployment. Other branches do not deploy.
 
 1. Review and merge the approved implementation into `main`.
 2. Set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**.
 3. Configure the custom domain `outpost-desktop.org` in Pages and follow the [domain verification and DNS setup guide](DEPLOYMENT.md). Enable HTTPS when available. GitHub Actions ignores `site/CNAME`; the Pages setting configures the domain. `site/` is the published root, so no repository-root CNAME is needed.
-4. Run **Publish GitHub Pages** from `main`. Subsequent releases also require an explicit manual run.
+4. Push to `main` to publish. To redeploy manually, run **Publish GitHub Pages** from `main` in Actions.
 
 See [GitHub's custom workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) and [custom domain documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 

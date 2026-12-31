@@ -4,7 +4,7 @@ The primary address is `https://outpost-desktop.org/`; `www.outpost-desktop.org`
 
 ## Publishing source and CNAME
 
-The manual Pages workflow uploads **only `site/`**. That directory becomes the published website root, not the repository root. `site/CNAME` contains the single primary domain, `outpost-desktop.org`.
+The Pages workflow uploads **only `site/`**. That directory becomes the published website root, not the repository root. `site/CNAME` contains the single primary domain, `outpost-desktop.org`.
 
 For this custom Actions deployment, GitHub ignores the CNAME file: configure the domain in repository **Settings → Pages**. The file records our intended domain; duplicating it at the Git root or adding `www` to it is unnecessary.
 
@@ -16,7 +16,7 @@ For this custom Actions deployment, GitHub ignores the CNAME file: configure the
 4. Run **Actions → Publish GitHub Pages → Run workflow** on `main`.
 5. Enable **Enforce HTTPS** once available. Allow up to 24 hours for DNS and certificate setup.
 
-Publishing remains manual; subsequent pushes do not deploy automatically.
+Every push to `main` automatically validates and publishes the site. The manual workflow remains available for redeployment. Failed validation prevents deployment.
 
 ## DNS records
 
