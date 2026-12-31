@@ -75,7 +75,7 @@ Outpost's original artwork and documentation are Apache-2.0 licensed; the licens
 
 The additional Display settings capture (`site/assets/display-settings.png`) was supplied by the user. Its original pixels are preserved; `.display-settings-capture` crops the page presentation to the Global Settings dialog, hiding the QEMU frame and outer margins.
 
-The four-square brand mark (`site/assets/outpost-logo.png`) is copied unchanged from `../outpost/crates/outpost-greeter/assets/login-animation/01.png`, the native greeter's default frame with the top-right tile emphasized. It appears in site headers, footers, the homepage introduction, and browser icons. The source asset instructions prohibit independent redrawing; refresh it from the native export when branding changes.
+The four-square brand mark (`site/assets/outpost-logo.png`) is copied unchanged from `../outpost/crates/outpost-greeter/assets/login-animation/01.png`, the native greeter's default frame with the top-right tile emphasized. It appears in site headers, footers, and the homepage introduction. The source asset instructions prohibit independent redrawing; refresh it from the native export when branding changes.
 
 The user supplied `four-workspaces.png` and `login-screen.png`. The homepage hero uses the updated four-Workspace Overview with a browser and terminal running; the Desktop tour includes the login screen. Both retain their original pixels, with `.native-capture` hiding the QEMU frame in the page layout. Branding follows the greeter's `.brand-name` styling in `crates/outpost-greeter/src/main.rs`: uppercase sans serif, weight 500, and wide letter spacing, scaled to fit website navigation.
 
@@ -84,3 +84,5 @@ The homepage hero uses `site/assets/hero-moss-glass.png`, original generated art
 The user-provided `focused-desktop.png` appears directly below the homepage hero, moving from the four-Workspace Overview into a single desktop with a running terminal. The original screenshot is preserved, with the shared `.native-capture` layout hiding the QEMU frame.
 
 Management page content was reviewed against Outpost checkout `b74b7f8`: `docs/MANAGING-OUTPOST.md`, `docs/USING-OUTPOST.md`, `crates/outpost-platform/src/lib.rs` (MachinePolicy and trusted loading), compositor idle-policy integration, greeter branding, and `packaging/outpost.spec` configuration preservation. It describes workstation controls, not a central fleet-management service.
+
+The favicon is a small-size adaptation of the four-square mark: solid cream tiles with the top-right tile in gold, filling a 32px SVG canvas. This keeps the silhouette visible at 16px; full-size branding retains the native artwork.
