@@ -1,5 +1,7 @@
 # Website design proposal
 
+Revision 2: `03-minimal-homepage.png` is the current proposal for review. The initial designs were rejected as too busy. This revision uses spacious typography, one dominant screenshot, minimal navigation, and supporting pages for detailed features. Generated with the built-in image tool; its exact prompt is in `03-minimal-homepage-prompt.txt`. Awaiting visual approval.
+
 Review-only visual mockups for outpost-desktop.org. No website implementation or GitHub Pages configuration has been added.
 
 ## Direction
