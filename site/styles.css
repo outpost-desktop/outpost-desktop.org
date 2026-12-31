@@ -1608,3 +1608,15 @@ code {
   .desktop-nav,.header-actions { gap:12px; }
   .site-header .brand-name { font-size:18px; letter-spacing:.32em; }
 }
+
+/* Match the homepage to the wallpaper in its four-Workspace capture. */
+.opening:not(.topic-header) {
+  background-color:#101e0c;
+  background-image:url('assets/moss-circuit.png');
+}
+.opening:not(.topic-header)::before {
+  background:linear-gradient(180deg,rgba(8,17,7,.12),rgba(8,17,7,.32) 65%,#082123);
+}
+.opening:not(.topic-header) .site-header::before {
+  background:rgba(10,22,13,.96);
+}
