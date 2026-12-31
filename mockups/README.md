@@ -1,10 +1,10 @@
 # Website design proposal
 
-Revision 3: `04-enterprise-waves.png` is the current proposal, awaiting review. Revision 2 was too spacious. This direction leads with Enterprise Linux Desktop, balances security and user experience, and incorporates the actual `summary-wallpaper.png` and `graphite-current.png` wave backgrounds. Content emphasizes SELinux, documented STIG-profile lifecycle tests, explicit administrator policy, bounded agentic workloads, and daily desktop features. The agent-workspace illustration is conceptual, not a product screenshot or an integrated agent feature. Exact built-in image generation prompt: `04-enterprise-waves-prompt.txt`. Implementation must use original screenshot assets and retain the distinction between tested compatibility and deployment certification.
+Revision 3: `04-enterprise-waves.png` was approved for implementation with more separation between sections. The working site is in `../site/`. Revision 2 was too spacious. This direction leads with Enterprise Linux Desktop, balances security and user experience, and incorporates the actual `summary-wallpaper.png` and `graphite-current.png` wave backgrounds. Content emphasizes SELinux, documented STIG-profile lifecycle tests, explicit administrator policy, bounded agentic workloads, and daily desktop features. The agent-workspace illustration is conceptual, not a product screenshot or an integrated agent feature. Exact built-in image generation prompt: `04-enterprise-waves-prompt.txt`. Implementation must use original screenshot assets and retain the distinction between tested compatibility and deployment certification.
 
-Revision 2: `03-minimal-homepage.png` is the current proposal for review. The initial designs were rejected as too busy. This revision uses spacious typography, one dominant screenshot, minimal navigation, and supporting pages for detailed features. Generated with the built-in image tool; its exact prompt is in `03-minimal-homepage-prompt.txt`. Awaiting visual approval.
+Revision 2: `03-minimal-homepage.png` is an earlier exploration, superseded by revision 3. The initial designs were rejected as too busy. This revision uses spacious typography, one dominant screenshot, minimal navigation, and supporting pages for detailed features. Generated with the built-in image tool; its exact prompt is in `03-minimal-homepage-prompt.txt`.
 
-Review-only visual mockups for outpost-desktop.org. No website implementation or GitHub Pages configuration has been added.
+Design history for outpost-desktop.org. The implementation and a manual GitHub Pages workflow are now prepared; nothing has been published.
 
 ## Direction
 

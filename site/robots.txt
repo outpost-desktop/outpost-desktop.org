@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://outpost-desktop.org/sitemap.xml

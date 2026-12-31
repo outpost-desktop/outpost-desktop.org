@@ -1,0 +1,15 @@
+name: Check website
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Validate static site
+        run: python3 scripts/check.py
+      - name: Check JavaScript syntax
+        run: node --check site/site.js
