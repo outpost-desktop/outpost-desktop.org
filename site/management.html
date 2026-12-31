@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#062425">
+  <title>Enterprise &amp; IT Management — Outpost</title>
+  <meta name="description" content="Manage Outpost workstations with machine policy, Workspace controls, native Linux authentication, audit evidence, and RPM-based deployment.">
+  <link rel="canonical" href="https://outpost-desktop.org/management.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Outpost">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Enterprise &amp; IT Management — Outpost">
+  <meta property="og:description" content="Manage Outpost workstations with machine policy, Workspace controls, native Linux authentication, audit evidence, and RPM-based deployment.">
+  <meta property="og:url" content="https://outpost-desktop.org/management.html">
+  <meta property="og:image" content="https://outpost-desktop.org/assets/overview.png">
+  <meta property="og:image:alt" content="Outpost Overview with two Workspaces on a graphite wave background">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1085">
+  <meta name="twitter:title" content="Enterprise &amp; IT Management — Outpost">
+  <meta name="twitter:description" content="Manage Outpost workstations with machine policy, Workspace controls, native Linux authentication, audit evidence, and RPM-based deployment.">
+  <meta name="twitter:image" content="https://outpost-desktop.org/assets/overview.png">
+  <meta name="twitter:image:alt" content="Outpost Overview with two Workspaces on a graphite wave background">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/outpost-logo.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body class="topic-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="opening topic-header">
+<header class="site-header wrap">
+      <a class="wordmark" href="./" aria-label="Outpost Desktop home"><img class="brand-mark" src="assets/outpost-logo.png" width="256" height="256" alt="Outpost four-square logo"><span class="brand-type"><span class="brand-name">OUTPOST</span><span class="brand-descriptor">Desktop</span></span></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="desktop.html">Desktop</a><a href="security.html">Security</a><a href="workspaces.html">Workspaces</a><a href="management.html" aria-current="page">Management</a><a href="docs.html">Docs</a>
+      </nav>
+      <div class="header-actions"><a class="github-link" href="https://github.com/gmkurtzer/outpost">GitHub <span aria-hidden="true">↗</span></a><a class="button button-small" href="install.html">Get Outpost</a></div>
+      <details class="mobile-nav">
+        <summary aria-label="Navigation menu"><span>Menu</span><span class="menu-lines" aria-hidden="true"></span></summary>
+        <nav aria-label="Mobile navigation"><a href="desktop.html">Desktop</a><a href="security.html">Security</a><a href="workspaces.html">Workspaces</a><a href="management.html" aria-current="page">Management</a><a href="docs.html">Documentation</a><a href="install.html">Get Outpost</a><a href="https://github.com/gmkurtzer/outpost">GitHub ↗</a></nav>
+      </details>
+    </header>
+  </div>
+  <main id="main">
+<section class="page-hero hero-security" data-page-hero aria-labelledby="management-title"><div class="wrap page-hero-grid"><div class="page-hero-copy"><p class="eyebrow">Enterprise &amp; IT management</p><h1 id="management-title">Managed with purpose.<br>Personal by default.</h1><p class="hero-lead">Give people a desktop they can make their own, with explicit controls for the teams responsible for it. Outpost connects machine policy, Workspace boundaries, and the Rocky Linux security model.</p><div class="actions"><a class="button" href="#controls">Explore management controls <span aria-hidden="true">→</span></a><a class="text-link" href="https://github.com/gmkurtzer/outpost/blob/main/docs/MANAGING-OUTPOST.md">Administrator guide <span aria-hidden="true">↗</span></a></div></div><aside class="hero-panel policy-panel" aria-labelledby="management-principles"><p class="eyebrow">A clear operating model</p><h2 id="management-principles">Defaults. Boundaries. Evidence.</h2><div class="policy-row"><span aria-hidden="true">01</span><div><strong>Guide the experience</strong><p>Editable defaults preserve user choice.</p></div></div><div class="policy-row"><span aria-hidden="true">02</span><div><strong>Restrict deliberately</strong><p>Explicit restrictions apply within their declared scope.</p></div></div><div class="policy-row"><span aria-hidden="true">03</span><div><strong>Inspect the result</strong><p>Effective policy and lifecycle events support review.</p></div></div></aside></div></section>
+<section class="section" id="controls" aria-labelledby="controls-title"><div class="wrap"><div class="section-heading"><p class="eyebrow">Workstation policy</p><h2 id="controls-title">Control what matters.<br>Keep choices understandable.</h2><p class="section-intro">Users retain control unless an administrator explicitly restricts a capability. A default alone does not remove a setting or turn it into a mandatory value.</p></div><div class="capability-grid">
+<article><h3>Workspace profiles and access</h3><p>Restrict permitted profiles, root access, networking, and read-write folder shares. Root, network, and sharing choices are sealed before the first application starts.</p></article>
+<article><h3>Devices and applications</h3><p>Scope access to devices, media, applications, remote access, and package or service changes through capability restrictions. Enforcement extends beyond first-party settings controls.</p></article>
+<article><h3>Locking and idle behavior</h3><p>Require screen locking, limit screen-saver idle and lock-delay times, and select permitted screen savers. Compositor enforcement keeps these requirements part of the session.</p></article>
+<article><h3>Personalization with boundaries</h3><p>Leave backgrounds, themes, shortcuts, and other preferences open to users, or explicitly restrict the relevant capability when the workstation’s role requires it.</p></article>
+<article><h3>Trusted machine configuration</h3><p>Outpost reads machine policy from <code>/etc/outpost/policy.conf</code>. The loader checks ownership and file safety; malformed or untrusted policy fails closed.</p></article>
+<article><h3>Authority that only narrows</h3><p>Organization and SELinux policy, machine policy, user preferences, and product defaults define effective authority. Machine policy cannot silently grant root, networking, or sharing access.</p></article>
+</div></div></section>
+<section class="editorial-section section" aria-labelledby="operations-title"><div class="wrap editorial-grid"><div><p class="eyebrow">Linux-native operations</p><h2 id="operations-title">Work with the platform<br>you already manage.</h2><p class="section-intro">Outpost’s management surface is built around Rocky Linux packages, system services, authentication, and administrator-owned configuration.</p><a class="text-link accent" href="https://github.com/gmkurtzer/outpost/blob/main/packaging/README.md">Read the packaging guide <span aria-hidden="true">↗</span></a></div><div class="detail-points">
+<article><h3>Authentication and session lifecycle</h3><p>Outpost Login Manager uses PAM and logind. Sessions enter the administrator-mapped SELinux user, role, type, level, and categories; denied or unavailable contexts stop login before the desktop starts.</p></article>
+<article><h3>One desktop RPM</h3><p>The package brings together the session, login manager, isolation helpers, applications, systemd units, and SELinux integration. Administrator configuration is preserved across updates, and installation does not terminate an active desktop session.</p></article>
+<article><h3>Application sources and updates</h3><p>Native Flatpak management preserves existing sources and defaults installations to the user account. System-wide changes require operating-system authorization. Users can review sources and permissions and apply updates individually or together.</p></article>
+</div></div></section>
+<section class="section" aria-labelledby="identity-title"><div class="wrap editorial-grid"><div><p class="eyebrow">Your organization, from sign-in</p><h2 id="identity-title">A consistent welcome.</h2><p class="section-intro">Choose a login background and supply your organization’s own logo or four-frame animation. Optional administrator-owned branding files survive RPM updates.</p><p class="supporting-copy">User background choices remain available unless explicitly locked by policy. Login and desktop appearance use the same background-derived color system.</p><a class="text-link accent" href="https://github.com/gmkurtzer/outpost/blob/main/docs/MANAGING-OUTPOST.md#login-startup-logo">Configure login branding <span aria-hidden="true">↗</span></a></div><figure class="hero-media"><a class="product-capture native-capture" href="assets/login-screen.png" aria-label="View the Outpost login screenshot"><img src="assets/login-screen.png" width="2784" height="1888" loading="lazy" decoding="async" alt="Outpost Login Manager with native branding, username and password fields, and session controls."></a><figcaption>Native Outpost branding; administrators can supply their own artwork.</figcaption></figure></div></section>
+<section class="editorial-section section" aria-labelledby="evidence-title"><div class="wrap"><div class="section-heading"><p class="eyebrow">Audit and operational evidence</p><h2 id="evidence-title">Review the running system.</h2><p class="section-intro">Outpost records effective policy and security-relevant Workspace lifecycle events without recording credentials or file contents. Pair these records with system journals, denials, and deployment-specific checks.</p></div><div class="flatpak-details"><article><h3>Documented hardened-environment tests</h3><p>The project documents lifecycle testing on Rocky Linux 10.3 AArch64 with SELinux targeted enforcing, full MLS, and RHEL 10 DISA STIG and STIG with GUI profiles. Retained evidence includes audit records, journals, and OpenSCAP results.</p><a class="text-link accent" href="security.html#evidence">Review security evidence <span aria-hidden="true">→</span></a></article><article><h3>Plan an evaluation before rollout</h3><p>Outpost remains in active development, and current development RPMs are unsigned. Qualify package trust, identity mappings, policy, application access, updates, and recovery in your own environment. Tested lifecycle compatibility is not certification of your deployment.</p><p>Automatic Flatpak update scheduling and authenticated enterprise-source qualification remain under development.</p></article></div></div></section>
+<section class="topic-next section"><div class="wrap"><h2>Start with a managed pilot.</h2><p class="section-intro">Use the administrator guide to plan policy and session behavior, then evaluate the development build on a representative workstation.</p><div class="actions"><a class="button" href="https://github.com/gmkurtzer/outpost/blob/main/docs/MANAGING-OUTPOST.md">Read the administrator guide <span aria-hidden="true">↗</span></a><a class="text-link" href="install.html">Install for evaluation <span aria-hidden="true">→</span></a></div></div></section>
+  </main>
+<footer class="site-footer"><div class="wrap footer-layout"><div><a class="wordmark" href="./"><img class="brand-mark" src="assets/outpost-logo.png" width="256" height="256" alt="Outpost four-square logo"><span class="brand-type"><span class="brand-name">OUTPOST</span><span class="brand-descriptor">Desktop</span></span></a><p>The Enterprise Linux Desktop.</p></div><nav aria-label="Footer navigation"><a href="install.html">Install</a><a href="management.html" aria-current="page">Management</a><a href="docs.html">Documentation</a><a href="https://github.com/gmkurtzer/outpost/blob/main/CONTRIBUTING.md">Contribute</a><a href="https://github.com/gmkurtzer/outpost/issues">Report an issue</a><a href="https://github.com/gmkurtzer/outpost">GitHub</a><a href="LICENSE.txt">Apache 2.0</a></nav></div></footer>
+</body>
+</html>

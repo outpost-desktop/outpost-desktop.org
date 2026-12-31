@@ -1624,3 +1624,63 @@ code {
 .focused-desktop figure { margin-top:32px; }
 .focused-desktop figcaption { margin-top:18px; line-height:1.6; }
 .focused-desktop .text-link { display:inline-flex; margin-top:24px; }
+
+/* Keep the expanded navigation comfortable on tablet screens. */
+@media(min-width:801px) and (max-width:1100px) {
+  .desktop-nav,.header-actions {
+    display:none;
+  }
+  .site-header {
+    min-height:78px;
+  }
+  .wordmark {
+    font-size:28px;
+  }
+  .mobile-nav {
+    display:block;
+    position:relative;
+    z-index:3;
+  }
+  .mobile-nav summary {
+    list-style:none;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    cursor:pointer;
+    font-size:13px;
+    padding:12px 0 12px 12px;
+  }
+  .mobile-nav summary::-webkit-details-marker {
+    display:none;
+  }
+  .menu-lines {
+    width:18px;
+    height:10px;
+    border-top:1px solid currentColor;
+    border-bottom:1px solid currentColor;
+  }
+  .mobile-nav[open] .menu-lines {
+    border-bottom:0;
+    transform:translateY(4px) rotate(45deg);
+  }
+  .mobile-nav nav {
+    position:absolute;
+    right:0;
+    top:48px;
+    width:230px;
+    background:#112627;
+    border:1px solid #d8d5b745;
+    border-radius:8px;
+    box-shadow:0 18px 45px #0006;
+    padding:12px;
+  }
+  .mobile-nav nav a {
+    display:block;
+    padding:11px 13px;
+    font-size:14px;
+    border-radius:4px;
+  }
+  .mobile-nav nav a:hover {
+    background:#ffffff08;
+  }
+}

@@ -6,6 +6,7 @@ Outpost's enterprise Linux desktop website. Plain HTML, CSS, and a small progres
 
 - `site/index.html`: concise product overview and links to the major topics.
 - `site/desktop.html`: screenshot-led desktop tour, native Flatpak management, personalization, and professional capabilities.
+- `site/management.html`: enterprise machine policy, operational lifecycle, login branding, and evaluation guidance.
 - `site/security.html`: SELinux, enterprise policy, STIG testing, and evidence limits.
 - `site/workspaces.html`: isolation profiles, sharing, and agentic workloads.
 - `site/docs.html`: installation, user, administrator, build, and contribution guides.
@@ -81,3 +82,5 @@ The user supplied `four-workspaces.png` and `login-screen.png`. The homepage her
 The homepage hero uses `site/assets/hero-moss-glass.png`, original generated artwork with dark architectural glass forms in the desktop screenshot’s moss-green and gold palette. Its composition is distinct from the desktop wallpaper. A dark overlay preserves text contrast and fades into the next section.
 
 The user-provided `focused-desktop.png` appears directly below the homepage hero, moving from the four-Workspace Overview into a single desktop with a running terminal. The original screenshot is preserved, with the shared `.native-capture` layout hiding the QEMU frame.
+
+Management page content was reviewed against Outpost checkout `b74b7f8`: `docs/MANAGING-OUTPOST.md`, `docs/USING-OUTPOST.md`, `crates/outpost-platform/src/lib.rs` (MachinePolicy and trusted loading), compositor idle-policy integration, greeter branding, and `packaging/outpost.spec` configuration preservation. It describes workstation controls, not a central fleet-management service.
