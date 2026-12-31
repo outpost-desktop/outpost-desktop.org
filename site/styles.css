@@ -1285,6 +1285,8 @@ code {
 /* Professional capabilities and the installation guide. */
 .foundation { flex-wrap: wrap; }
 .channel-note { color: var(--muted); font-size: 12px; margin-top: 7px; }
+.release-announcement { max-width: 520px; margin-top: 26px; padding-left: 15px; border-left: 2px solid var(--gold); color: var(--muted); font-size: 13px; line-height: 1.7; }
+.release-announcement strong { color: var(--ink); font-weight: 550; }
 .capabilities { background: #141f20; border-bottom: 1px solid var(--line); }
 .capability-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; margin: 37px 0 32px; }
 .capability-grid article { border-top: 1px solid var(--line); padding-top: 25px; }
