@@ -1,0 +1,33 @@
+# Website design proposal
+
+Review-only visual mockups for outpost-desktop.org. No website implementation or GitHub Pages configuration has been added.
+
+## Direction
+
+Match the actual desktop screenshots: charcoal surfaces, warm white text, amber accents, thin borders, and softly rounded panels. Use product screenshots rather than standalone scene artwork. The generated mockups approximate screenshot inserts; implementation should use the original PNGs directly.
+
+- `01-homepage.png`: product introduction, screenshot-led features, Workspace profiles, applications, customization, evaluation status, and documentation links.
+- `02-workspaces-mobile.png`: Workspace comparison page and responsive homepage concept.
+
+## Proposed site coverage
+
+- Home and features: live Overview, tiled/floating windows, native applications, Flatpak management, appearance, and accessibility.
+- Workspaces: Host Access, Ephemeral, and Sandboxed; persistence, networking, and explicit folder shares.
+- Security and management: SELinux, administrator defaults versus explicit restrictions, documented test evidence, and limitations. Do not present hardened-environment compatibility as deployment certification.
+- Get Outpost: current release availability, supported evaluation environment, build prerequisites, development RPM and QEMU instructions. Current README says public signed packages are being prepared.
+- Documentation: user, administrator, developer, and packaging guides.
+- Community: contribution guidance, GitHub, issue reporting, and Apache 2.0 licensing.
+
+The eventual site should support narrow screens, keyboard navigation, visible focus, readable contrast, reduced motion, meaningful image alternatives, descriptive page metadata, and a useful 404 page. GitHub Pages and domain setup follow design approval.
+
+## Source review
+
+Reviewed the local `../outpost` checkout at `55129fb`, branch `fix/screensaver-default-and-random-selection`. Existing uncommitted desktop edits were left untouched. Product statements are grounded in the current local documentation, not independent runtime verification.
+
+Sources: `README.md`, `docs/USING-OUTPOST.md`, `docs/MANAGING-OUTPOST.md`, `docs/SETTINGS-SCOPE.md`, `design/README.md`, and `crates/outpost-tokens/src/lib.rs`.
+
+Screenshot references: `docs/images/outpost-overview.png`, `docs/images/outpost-applications.png`, and `docs/images/outpost-global-settings.png`. These captures predate some documented features, including the newer Flatpak UI; refresh relevant captures before publication.
+
+## Generation
+
+Created with the built-in image generation tool. Exact prompts are retained in `prompts.json`. These images are proposals for visual review, not functional pages or final screenshot assets.
