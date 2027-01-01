@@ -16,7 +16,7 @@ For this custom Actions deployment, GitHub ignores the CNAME file: configure the
 4. Run **Actions → Publish GitHub Pages → Run workflow** on `main`.
 5. Enable **Enforce HTTPS** once available. Allow up to 24 hours for DNS and certificate setup.
 
-Every push to `main` automatically validates and publishes the site. The manual workflow remains available for redeployment. Failed validation prevents deployment.
+Every push to `main` automatically refreshes published RPM metadata, validates, and publishes the site. An hourly schedule also refreshes the version summaries; GitHub may delay scheduled runs. The manual workflow remains available for redeployment. Failed validation prevents deployment.
 
 ## DNS records
 

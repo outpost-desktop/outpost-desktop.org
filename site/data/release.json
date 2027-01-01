@@ -1,0 +1,20 @@
+{
+  "channel": "development",
+  "checkedAt": "2027-01-01T02:58:00Z",
+  "packages": [
+    {
+      "architecture": "x86_64",
+      "version": "0.1.0-0.14.git7fb3e8450249.el10",
+      "builtAt": "2027-01-01T02:13:14Z",
+      "repositoryUpdatedAt": "2027-01-01T02:25:11Z",
+      "source": "https://gmkurtzer.github.io/outpost/repo/rocky/10/x86_64/repodata/repomd.xml"
+    },
+    {
+      "architecture": "aarch64",
+      "version": "0.1.0-0.14.git7fb3e8450249.el10",
+      "builtAt": "2027-01-01T02:14:02Z",
+      "repositoryUpdatedAt": "2027-01-01T02:25:10Z",
+      "source": "https://gmkurtzer.github.io/outpost/repo/rocky/10/aarch64/repodata/repomd.xml"
+    }
+  ]
+}

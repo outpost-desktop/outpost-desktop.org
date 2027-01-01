@@ -92,3 +92,11 @@ The favicon is a small-size adaptation of the four-square mark: solid cream tile
 Screenshots use quality-86 WebP at 800px and 1600px with responsive `srcset`; backgrounds use quality-80 WebP capped at 1600px. Below-the-fold captures retain lazy loading. The PNG originals are retained for regeneration and the existing social preview; the browser does not request them for displayed screenshots or backgrounds. Screenshot links and hover brightening are removed.
 
 Regenerate with `node scripts/optimize-images.cjs` (requires `sharp`). The script leaves originals untouched.
+
+## Published build information
+
+`scripts/update-release.py` reads the development RPM repository for x86_64 and aarch64, checks each primary metadata checksum, and selects the most recently built published `outpost` package for each architecture. It stores the snapshot in `site/data/release.json` and renders the same summary on the home and install pages. Run with Python 3 and `zstd`. No GitHub token or browser-side third-party request is needed.
+
+Pages refreshes this snapshot on pushes, manual runs, and an hourly schedule (17 minutes past the hour). GitHub schedules may be delayed. Fetch or parsing failure stops publication, leaving the previous deployment and its visible last-checked timestamp intact. Scheduled refreshes do not commit generated files.
+
+“Repository updated” comes from the primary metadata timestamp, not the website build time or an assumed release date. This repository currently publishes development builds, not stable releases. JavaScript formats timestamps as minutes, hours, days, or weeks ago and updates them every minute; without JavaScript, absolute UTC dates remain visible. The exact date is also available on hover. Update the repository base URL in the script when hosting moves.

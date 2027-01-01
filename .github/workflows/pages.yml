@@ -2,6 +2,8 @@ name: Publish GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,8 +16,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Read published RPM versions
+        run: |
+          command -v zstd >/dev/null || (sudo apt-get update && sudo apt-get install -y zstd)
+          python3 scripts/update-release.py
       - name: Validate static site
         run: python3 scripts/check.py
+      - name: Test release metadata and elapsed time
+        run: |
+          python3 -m unittest discover -s tests
+          node tests/release-age.cjs
       - name: Check JavaScript syntax
         run: node --check site/site.js
       - uses: actions/configure-pages@v5
