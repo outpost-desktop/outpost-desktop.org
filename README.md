@@ -95,11 +95,13 @@ Regenerate with `node scripts/optimize-images.cjs` (requires `sharp`). The scrip
 
 ## Published build information
 
-`scripts/update-release.py` reads the development RPM repository for x86_64 and aarch64, checks each primary metadata checksum, and selects the most recently built published `outpost` package for each architecture. It stores the snapshot in `site/data/release.json` and renders the same summary on the home and install pages. Run with Python 3 and `zstd`. This is the fallback for JavaScript-disabled or offline visitors.
+The home and install pages fetch DNF metadata directly in the browser once on page load, including back/forward navigation. Requests use `cache: no-store` and unique query parameters to avoid cached metadata. There is no polling or refresh on tab switching. GitHub Actions only validates and publishes the website; it never fetches release metadata.
 
-GitHub Actions only validates and publishes the site; it does not fetch release metadata. The existing static HTML is a fallback snapshot. The home and install pages fetch DNF metadata directly in the browser on load, every five minutes while visible, and when returning to the tab. Both architectures must succeed before build details and download links update. Failed requests retain the previous values with a fallback notice. Repository CDN caching may delay newly published metadata.
+Static HTML displays “Checking…” until both architectures load successfully. Direct RPM links remain disabled until their current URLs are known. Failed requests display an unavailable message rather than an old version. Without JavaScript, visitors are prompted to enable it and can still use the DNF installation instructions.
 
-“Repository updated” comes from the primary metadata timestamp, not the website build time or an assumed release date. This repository currently publishes development builds, not stable releases. JavaScript formats timestamps as minutes, hours, days, or weeks ago and updates them every minute; without JavaScript, absolute UTC dates remain visible. The exact date is also available on hover. Update the repository base URL in the script when hosting moves.
+“Repository updated” comes from the primary metadata timestamp. JavaScript formats it as minutes, hours, days, or weeks ago, updating the display every minute without another request. The exact date is available on hover. Update the repository base URL in `site/live-release.js` when hosting moves.
+
+`scripts/update-release.py` is an optional diagnostic CLI (Python 3 and `zstd`) that prints repository metadata; it does not modify the website.
 
 The install hero includes direct RPM downloads for both architectures. Their URLs come from the selected package’s primary metadata location and refresh alongside the version summaries.
 

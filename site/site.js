@@ -36,4 +36,4 @@ function updateReleaseTimes() {
   });
 }
 updateReleaseTimes();
-if (document.querySelector('time[data-relative-time]')) setInterval(updateReleaseTimes, 60000);
+if (document.querySelector('time[data-relative-time], [data-live-builds]')) setInterval(updateReleaseTimes, 60000);

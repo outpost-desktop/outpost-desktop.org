@@ -1,7 +1,8 @@
-// DNF metadata is the source of truth; the generated HTML is a no-network fallback.
+// Fetch current DNF metadata once per page load; never display a baked-in version.
 (() => {
   const root = document.querySelector('[data-live-builds]');
   if (!root) return;
+  const loadingMarkup = root.cloneNode(true);
   const base = 'https://gmkurtzer.github.io/outpost/repo/rocky/10/';
   const repoNS = 'http://linux.duke.edu/metadata/repo';
   const pkgNS = 'http://linux.duke.edu/metadata/common';
@@ -16,7 +17,9 @@
     return new Date(Number(value) * 1000).toISOString();
   };
   async function fetchBytes(url) {
-    const response = await fetch(url, {cache:'no-cache', credentials:'omit', signal:AbortSignal.timeout(15000)});
+    const requestUrl = new URL(url);
+    requestUrl.searchParams.set('_fresh', crypto.randomUUID());
+    const response = await fetch(requestUrl.href, {cache:'no-store', credentials:'omit', signal:AbortSignal.timeout(15000)});
     if (!response.ok) throw new Error(`Repository HTTP ${response.status}`);
     return new Uint8Array(await response.arrayBuffer());
   }
@@ -75,31 +78,37 @@
         fragment.append(card);
       }
     } else {
-      const aside = element('aside','published-builds');
-      aside.setAttribute('aria-label','Latest published development builds');
-      const list = element('ul');
-      for (const p of packages) {
-        const item = element('li');
-        const updated = element('span','','Repository updated ');
-        updated.append(timestamp(p.repositoryUpdatedAt));
-        item.append(element('span','',p.architecture === 'aarch64' ? 'ARM64 (aarch64)' : 'Intel / AMD (x86_64)'),element('strong','',p.version),updated);
-        list.append(item);
+      const badge = element('div','release-badge');
+      const groups = new Map();
+      for (const p of packages) groups.set(p.version, [...(groups.get(p.version) || []), p]);
+      for (const [version, group] of groups) {
+        const row = element('span','release-badge-version');
+        const parts = version.split('-');
+        const build = parts.slice(1).join('-').match(/^0\.(\d+)\./);
+        row.textContent = 'v' + parts[0] + (build ? ' · dev ' + build[1] : ' · development');
+        row.title = version;
+        row.setAttribute('aria-label', 'Development build ' + version);
+        if (groups.size > 1) row.append(element('span','', ' · ' + group.map(p => p.architecture === 'aarch64' ? 'ARM64' : 'Intel / AMD').join(' / ')));
+        badge.append(row);
       }
-      const source = element('p','build-source','Unsigned development channel · ');
-      const link = element('a','','RPM repository'); link.href = 'https://gmkurtzer.github.io/outpost/repo/outpost.repo'; source.append(link);
-      aside.append(element('p','eyebrow','Latest development builds'),list,source);
-      fragment.append(aside);
+      const updated = element('span','release-badge-updated','Updated ');
+      updated.append(timestamp(packages.map(p=>p.repositoryUpdatedAt).sort().at(-1)));
+      badge.append(updated);
+      fragment.append(badge);
     }
     root.replaceChildren(fragment);
     for (const p of packages) {
       const link = document.querySelector(`[data-rpm-arch="${p.architecture}"]`);
-      if (link) link.href = p.downloadUrl;
+      if (link) {
+        link.href = p.downloadUrl;
+        link.removeAttribute('aria-disabled');
+      }
     }
     updateReleaseTimes();
   }
   let pending = false;
   async function refresh() {
-    if (pending || document.hidden) return;
+    if (pending) return;
     pending = true;
     try {
       const packages = await Promise.all(['x86_64','aarch64'].map(readPackage));
@@ -107,12 +116,23 @@
       root.dataset.releaseStatus = 'live';
       document.querySelector('.release-fetch-note')?.remove();
     } catch (error) {
-      root.dataset.releaseStatus = 'fallback';
-      if (!document.querySelector('.release-fetch-note')) root.append(element('p','release-fetch-note','Live build information is unavailable. Showing the last available snapshot.'));
+      root.dataset.releaseStatus = 'error';
+      const loading = root.querySelector('[data-build-loading]');
+      if (loading) loading.textContent = 'Unavailable';
+      root.append(element('p','release-fetch-note','Unable to check the current build. Reload to try again, or install with DNF.'));
       console.warn('Outpost metadata refresh failed:', error);
     } finally { pending = false; }
   }
   refresh();
-  setInterval(refresh, 5 * 60 * 1000);
-  document.addEventListener('visibilitychange', refresh);
+  // Back/forward navigation can restore a document without running its scripts again.
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) {
+      root.replaceChildren(...loadingMarkup.cloneNode(true).childNodes);
+      document.querySelectorAll('[data-rpm-arch]').forEach(link => {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+      });
+      refresh();
+    }
+  });
 })();

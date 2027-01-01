@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Snapshot the published development RPMs and render no-JS release summaries."""
+"""Inspect published development RPM metadata (diagnostic only; never writes site HTML)."""
 import gzip
 import hashlib
 import html
@@ -89,21 +89,6 @@ def render_downloads(data):
 def main():
     data = {'channel': 'development', 'checkedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z'),
             'packages': [package(a) for a in ('x86_64', 'aarch64')]}
-    pages = {}
-    for name in ('index.html', 'install.html'):
-        block = '<!-- published-builds:start -->' + render(data, table=name == 'install.html') + '<!-- published-builds:end -->'
-        path = ROOT / 'site' / name
-        content, count = re.subn(r'<!-- published-builds:start -->.*?<!-- published-builds:end -->', lambda _: block, path.read_text(), flags=re.S)
-        if count != 1:
-            raise ValueError('Expected one build summary in ' + name)
-        if name == 'install.html':
-            content, count = re.subn(r'<!-- rpm-downloads:start -->.*?<!-- rpm-downloads:end -->', lambda _: '<!-- rpm-downloads:start -->' + render_downloads(data) + '<!-- rpm-downloads:end -->', content, flags=re.S)
-            if count != 1:
-                raise ValueError('Expected one RPM download section')
-        pages[path] = content
-    (ROOT/'site/data/release.json').write_text(json.dumps(data, indent=2)+'\n')
-    for path, content in pages.items():
-        path.write_text(content)
     print(json.dumps(data, indent=2))
 
 if __name__ == '__main__':
