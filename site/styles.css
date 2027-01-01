@@ -1700,3 +1700,9 @@ code {
 @media(max-width:600px) {
   .home-release .published-builds ul { grid-template-columns:1fr; gap:16px; }
 }
+
+.rpm-downloads { margin-top:28px; }
+.rpm-downloads .eyebrow { margin-bottom:12px; }
+.rpm-downloads .actions { margin-top:0; gap:12px; }
+.rpm-downloads .button { font-size:13px; padding:14px 18px; }
+.rpm-downloads .step-note { margin-top:12px; }

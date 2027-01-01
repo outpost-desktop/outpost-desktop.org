@@ -100,3 +100,5 @@ Regenerate with `node scripts/optimize-images.cjs` (requires `sharp`). The scrip
 Pages refreshes this snapshot on pushes, manual runs, and an hourly schedule (17 minutes past the hour). GitHub schedules may be delayed. Fetch or parsing failure stops publication, leaving the previous deployment and its visible last-checked timestamp intact. Scheduled refreshes do not commit generated files.
 
 “Repository updated” comes from the primary metadata timestamp, not the website build time or an assumed release date. This repository currently publishes development builds, not stable releases. JavaScript formats timestamps as minutes, hours, days, or weeks ago and updates them every minute; without JavaScript, absolute UTC dates remain visible. The exact date is also available on hover. Update the repository base URL in the script when hosting moves.
+
+The install hero includes direct RPM downloads for both architectures. Their URLs come from the selected package’s primary metadata location and refresh alongside the version summaries.
