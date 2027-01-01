@@ -95,10 +95,12 @@ Regenerate with `node scripts/optimize-images.cjs` (requires `sharp`). The scrip
 
 ## Published build information
 
-`scripts/update-release.py` reads the development RPM repository for x86_64 and aarch64, checks each primary metadata checksum, and selects the most recently built published `outpost` package for each architecture. It stores the snapshot in `site/data/release.json` and renders the same summary on the home and install pages. Run with Python 3 and `zstd`. No GitHub token or browser-side third-party request is needed.
+`scripts/update-release.py` reads the development RPM repository for x86_64 and aarch64, checks each primary metadata checksum, and selects the most recently built published `outpost` package for each architecture. It stores the snapshot in `site/data/release.json` and renders the same summary on the home and install pages. Run with Python 3 and `zstd`. This is the fallback for JavaScript-disabled or offline visitors.
 
-Pages refreshes this snapshot on pushes, manual runs, and an hourly schedule (17 minutes past the hour). GitHub schedules may be delayed. Fetch or parsing failure stops publication, leaving the previous deployment and its visible last-checked timestamp intact. Scheduled refreshes do not commit generated files.
+GitHub Actions only validates and publishes the site; it does not fetch release metadata. The existing static HTML is a fallback snapshot. The home and install pages fetch DNF metadata directly in the browser on load, every five minutes while visible, and when returning to the tab. Both architectures must succeed before build details and download links update. Failed requests retain the previous values with a fallback notice. Repository CDN caching may delay newly published metadata.
 
 “Repository updated” comes from the primary metadata timestamp, not the website build time or an assumed release date. This repository currently publishes development builds, not stable releases. JavaScript formats timestamps as minutes, hours, days, or weeks ago and updates them every minute; without JavaScript, absolute UTC dates remain visible. The exact date is also available on hover. Update the repository base URL in the script when hosting moves.
 
 The install hero includes direct RPM downloads for both architectures. Their URLs come from the selected package’s primary metadata location and refresh alongside the version summaries.
+
+Browser metadata decoding uses vendored [fzstd 0.1.1](https://github.com/101arrowz/fzstd) (MIT; license in `site/vendor/fzstd-LICENSE.txt`). Metadata checksums are verified before decompression.

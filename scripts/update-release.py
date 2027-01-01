@@ -56,7 +56,20 @@ def package(arch):
             'repositoryUpdatedAt': iso(primary.findtext('r:timestamp', namespaces=NS)),
             'source': base + 'repodata/repomd.xml'}
 
-def render(data):
+def render(data, table=False):
+    if table:
+        groups = {}
+        for item in data['packages']:
+            groups.setdefault(item['version'], []).append(item)
+        cards = []
+        for version, packages in groups.items():
+            date = max(item['repositoryUpdatedAt'] for item in packages)
+            readable = date.replace('T', ' ').replace('Z', ' UTC')
+            label = 'Current build' if len(groups) == 1 else ' / '.join(item['architecture'] for item in packages) + ' build'
+            short = version.split('-', 1)[0]
+            cards.append(f'<div class="current-build"><div class="build-heading"><h3>{label}</h3><span class="development-badge">Development</span></div><p class="build-version">{html.escape(short)}</p><code class="build-identifier">{html.escape(version)}</code><p class="build-updated">Updated <time data-relative-time datetime="{date}" title="Repository metadata updated {readable}">{readable}</time></p></div>')
+        return ''.join(cards)
+
     rows = []
     for item in data['packages']:
         arch = 'ARM64 (aarch64)' if item['architecture'] == 'aarch64' else 'Intel / AMD (x86_64)'
@@ -64,21 +77,21 @@ def render(data):
         readable = date.replace('T', ' ').replace('Z', ' UTC')
         rows.append(f'<li><span>{arch}</span><strong>{html.escape(item["version"])}</strong><span>Repository updated <time data-relative-time datetime="{date}" title="{readable}">{readable}</time></span></li>')
     checked = data['checkedAt']
-    return '<aside class="published-builds" aria-label="Latest published development builds"><p class="eyebrow">Latest development builds</p><ul>' + ''.join(rows) + '</ul><p class="build-source">Unsigned development channel · <a href="https://gmkurtzer.github.io/outpost/repo/outpost.repo">RPM repository</a><br>Last checked <time data-relative-time datetime="' + checked + '">' + checked.replace('T', ' ').replace('Z', ' UTC') + '</time>. Checked hourly; repository time is not a release announcement date.</p></aside>'
+    return '<aside class="published-builds" aria-label="Latest published development builds"><p class="eyebrow">Latest development builds</p><ul>' + ''.join(rows) + '</ul><p class="build-source">Unsigned development channel · <a href="https://gmkurtzer.github.io/outpost/repo/outpost.repo">RPM repository</a></p></aside>'
 
 def render_downloads(data):
     links = []
     for item in data['packages']:
-        label = 'ARM64 (aarch64)' if item['architecture'] == 'aarch64' else 'x86_64 (Intel / AMD)'
-        links.append('<a class="button" href="' + html.escape(item['downloadUrl'], quote=True) + '">Download ' + label + ' RPM <span aria-hidden="true">↓</span></a>')
-    return '<div class="rpm-downloads"><p class="eyebrow">Direct RPM downloads</p><div class="actions">' + ''.join(links) + '</div><p class="step-note">Rocky Linux 10 · Unsigned development builds. Use the repository instructions below for updates through DNF.</p></div>'
+        label = 'ARM64' if item['architecture'] == 'aarch64' else 'Intel / AMD'
+        links.append('<a class="rpm-download-link" data-rpm-arch="' + item['architecture'] + '" href="' + html.escape(item['downloadUrl'], quote=True) + '">' + label + ' <span aria-hidden="true">↓</span></a>')
+    return '<div class="rpm-downloads"><p class="eyebrow">Direct RPM downloads</p><div class="rpm-download-links">' + ''.join(links) + '</div></div>'
 
 def main():
     data = {'channel': 'development', 'checkedAt': datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00','Z'),
             'packages': [package(a) for a in ('x86_64', 'aarch64')]}
-    block = '<!-- published-builds:start -->' + render(data) + '<!-- published-builds:end -->'
     pages = {}
     for name in ('index.html', 'install.html'):
+        block = '<!-- published-builds:start -->' + render(data, table=name == 'install.html') + '<!-- published-builds:end -->'
         path = ROOT / 'site' / name
         content, count = re.subn(r'<!-- published-builds:start -->.*?<!-- published-builds:end -->', lambda _: block, path.read_text(), flags=re.S)
         if count != 1:
